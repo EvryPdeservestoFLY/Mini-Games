@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Games Arcade</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #fce4ec 0%, #e8eaf6 35%, #e0f7fa 65%, #fff3e0 100%);
+            font-family: 'Nunito', 'Segoe UI', sans-serif;
+            color: #4a4a6a;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        header h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #e8a0bf, #a0c4e8, #a0e8c4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -1px;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            color: #8a8aaa;
+            font-weight: 600;
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 28px;
+            max-width: 900px;
+            width: 100%;
+        }
+
+        .game-card {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 32px 28px;
+            text-decoration: none;
+            color: inherit;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            border: 2px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .game-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            border-radius: 20px 20px 0 0;
+        }
+
+        .game-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 36px rgba(0, 0, 0, 0.1);
+        }
+
+        .game-card .emoji {
+            font-size: 2.8rem;
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .game-card h2 {
+            font-size: 1.35rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .game-card .description {
+            font-size: 0.92rem;
+            color: #8a8aaa;
+            line-height: 1.5;
+            margin-bottom: 14px;
+        }
+
+        .game-card .controls {
+            font-size: 0.8rem;
+            color: #aaa;
+            background: rgba(0, 0, 0, 0.03);
+            border-radius: 8px;
+            padding: 8px 12px;
+        }
+
+        .game-card .controls kbd {
+            display: inline-block;
+            background: rgba(0, 0, 0, 0.06);
+            border-radius: 4px;
+            padding: 2px 6px;
+            font-family: inherit;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #6a6a8a;
+        }
+
+        /* Color accents per card */
+        .card-pink::before   { background: linear-gradient(90deg, #f8bbd0, #f48fb1); }
+        .card-pink h2        { color: #d1769a; }
+
+        .card-blue::before   { background: linear-gradient(90deg, #bbdefb, #90caf9); }
+        .card-blue h2        { color: #6fa8d6; }
+
+        .card-green::before  { background: linear-gradient(90deg, #c8e6c9, #a5d6a7); }
+        .card-green h2       { color: #6dba74; }
+
+        .card-purple::before { background: linear-gradient(90deg, #d1c4e9, #b39ddb); }
+        .card-purple h2      { color: #9b82c4; }
+
+        /* Issues banner */
+        .issues-section {
+            max-width: 900px;
+            width: 100%;
+            margin-top: 48px;
+        }
+
+        .issues-section h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #c9a0a0;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .issue {
+            background: rgba(255, 255, 255, 0.6);
+            border-left: 4px solid #f4a0a0;
+            border-radius: 8px;
+            padding: 14px 18px;
+            margin-bottom: 10px;
+            font-size: 0.88rem;
+            color: #7a6a6a;
+            line-height: 1.55;
+        }
+
+        .issue .tag {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 2px 8px;
+            border-radius: 4px;
+            margin-right: 8px;
+        }
+
+        .tag-minor {
+            background: #fff3e0;
+            color: #e6a23c;
+        }
+
+        .tag-info {
+            background: #e8eaf6;
+            color: #7986cb;
+        }
+
+        footer {
+            margin-top: 60px;
+            text-align: center;
+            font-size: 0.82rem;
+            color: #bbb;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Mini Games Arcade</h1>
+        <p>Pick a game and have fun</p>
+    </header>
+
+    <div class="games-grid">
+        <!-- Bullet CRAZ -->
+        <a class="game-card card-pink" href="Bullet%20CRAZ/index.html">
+            <span class="emoji">💥</span>
+            <h2>Bullet CRAZ</h2>
+            <p class="description">Collect rocks, dodge bullets, and destroy the machine across multi-level platforming action.</p>
+            <div class="controls">
+                <kbd>← →</kbd> Move &nbsp; <kbd>Space</kbd> Jump &nbsp; <kbd>S</kbd> Throw Rock
+            </div>
+        </a>
+
+        <!-- Mouse Escape -->
+        <a class="game-card card-blue" href="Mouse%20Escape/index.html">
+            <span class="emoji">🐭</span>
+            <h2>Mouse Escape</h2>
+            <p class="description">Guide a tiny mouse through 10 levels of platforming peril — avoid cats, dodge traps, reach the door!</p>
+            <div class="controls">
+                <kbd>← →</kbd> Move &nbsp; <kbd>Space</kbd> Jump &nbsp; <kbd>R</kbd> Restart
+            </div>
+        </a>
+
+        <!-- NinjaGO RUN -->
+        <a class="game-card card-green" href="NinjaGO%20RUN/index.html">
+            <span class="emoji">🥷</span>
+            <h2>NinjaGO RUN</h2>
+            <p class="description">Wall-jump, dash, and fight through a canvas-based ninja platformer with health and leveling.</p>
+            <div class="controls">
+                <kbd>← →</kbd> Move &nbsp; <kbd>Space</kbd> Jump &nbsp; <kbd>W</kbd> Wall Climb
+            </div>
+        </a>
+
+        <!-- Unknown (Ninja Platform Advanced) -->
+        <a class="game-card card-purple" href="Unknown/index.html">
+            <span class="emoji">⚔️</span>
+            <h2>Ninja Platform — Advanced</h2>
+            <p class="description">DOM-based ninja platformer with coins, moving platforms, enemies, and multiple levels.</p>
+            <div class="controls">
+                <kbd>← →</kbd> Move &nbsp; <kbd>Space</kbd> Jump &nbsp; Collect coins, avoid enemies
+            </div>
+        </a>
+    </div>
+
+    <div class="issues-section">
+        <h3>⚠ Consistency Notes</h3>
+        <div class="issue">
+            <span class="tag tag-minor">Naming</span>
+            <strong>Bullet CRAZ</strong> — Folder is named "Bullet CRAZ" but the HTML &lt;title&gt; says "Rock Platform Escape". The in-game title screen correctly says "BULLET CRAZ".
+        </div>
+        <div class="issue">
+            <span class="tag tag-minor">Naming</span>
+            <strong>NinjaGO RUN</strong> — Folder is named "NinjaGO RUN" but the HTML &lt;title&gt; says "Ninja Platformer". Minor mismatch.
+        </div>
+        <div class="issue">
+            <span class="tag tag-info">Structure</span>
+            <strong>Unknown</strong> — Folder has no real game name (just "Unknown"). Entry point was <code>game.html</code> instead of <code>index.html</code> — a redirect <code>index.html</code> was added to fix routing. Consider renaming the folder to something meaningful.
+        </div>
+        <div class="issue">
+            <span class="tag tag-info">Duplicate Theme</span>
+            Two ninja-themed games exist: <strong>NinjaGO RUN</strong> (canvas-based) and <strong>Unknown</strong> (DOM-based). They are different implementations but may confuse players.
+        </div>
+        <div class="issue">
+            <span class="tag tag-minor">CSS</span>
+            <strong>Unknown</strong> — The external CSS file (<code>css/styles.css</code>) has extra leading whitespace on every line, suggesting it was copy-pasted from an inline &lt;style&gt; block. Not broken, just messy.
+        </div>
+    </div>
+
+    <footer>
+        Mini Games Arcade &middot; Built with vanilla JS
+    </footer>
+</body>
+</html>

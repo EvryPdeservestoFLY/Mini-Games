@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ninja Platform Game - Advanced</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div id="gameContainer">
+        <div id="ninja"></div>
+        <div id="hud">
+            💰 Coins: <span id="coinCount">0</span>/3
+        </div>
+        <div id="level">
+            🥋 Level: <span id="levelNum">1</span>
+        </div>
+        <div id="message"></div>
+        <div class="controls">← → to move | SPACE to jump | Avoid RED enemies!</div>
+    </div>
+
+    <script src="js/gameState.js"></script>
+    <script src="js/input.js"></script>
+    <script src="js/level.js"></script>
+    <script src="js/collision.js"></script>
+    <script src="js/enemies.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

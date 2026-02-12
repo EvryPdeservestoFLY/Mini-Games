@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mouse Escape — Platformer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <div id="title-overlay" class="title-overlay">
+      <h1>Mouse Escape!</h1>
+      <p>Platformer Game — Avoid the cat, reach the door, survive traps!</p>
+      <ul>
+        <li><b>Arrows / A/D:</b> Move</li>
+        <li><b>Up / Space:</b> Jump</li>
+        <li><b>R:</b> Restart Level</li>
+        <li><b>10 Levels:</b> Increasing difficulty</li>
+        <li><b>Traps:</b> Avoid red grates!</li>
+        <li><b>Cat:</b> Chases you if detected</li>
+      </ul>
+      <button id="start-btn">Start Game</button>
+    </div>
+    <canvas id="game" width="900" height="480"></canvas>
+    <div id="hud">
+      <div id="message">Reach the door — escape the cat!</div>
+      <div id="controls">Arrows: move • Up/Space: jump • R: restart</div>
+    </div>
+  </div>
+  <script src="main.js"></script>
+</body>
+</html>

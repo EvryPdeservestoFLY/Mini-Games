@@ -1,0 +1,55 @@
+:root{
+  --bg:#cfe8ff;
+  --ground:#5c8a3d;
+  --panel:rgba(0,0,0,0.55);
+  --text:#fff;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:var(--bg);}
+/* Title overlay styles */
+.title-overlay {
+  position: fixed;
+  top: 0; left: 0; width: 100vw; height: 100vh;
+  background: rgba(44, 62, 80, 0.92);
+  color: #fff;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: Inter,Segoe UI,Arial,sans-serif;
+}
+.title-overlay h1 {
+  font-size: 2.8em;
+  margin-bottom: 0.2em;
+}
+.title-overlay ul {
+  text-align: left;
+  margin: 1em 0;
+  padding: 0 1em;
+  font-size: 1.1em;
+}
+.title-overlay button {
+  font-size: 1.2em;
+  padding: 0.6em 2em;
+  border-radius: 8px;
+  border: none;
+  background: #27ae60;
+  color: #fff;
+  cursor: pointer;
+  margin-top: 1em;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  transition: background 0.2s;
+}
+.title-overlay button:hover {
+  background: #219150;
+}
+.container{min-height:100vh;display:flex;align-items:center;justify-content:center;flex-direction:column}
+canvas{background:linear-gradient(#9fd3ff, #dff3ff);border:6px solid #333;border-radius:8px;display:block}
+#hud{width:900px;max-width:95%;margin-top:12px;display:flex;justify-content:space-between;align-items:center}
+#message, #controls{background:var(--panel);color:var(--text);padding:8px 12px;border-radius:6px;font-size:14px}
+#message.won{background:green}
+#message.lost{background:#b22222}
+
+/* mobile hints */
+@media (max-width:600px){#controls{font-size:12px}}
