@@ -1,0 +1,101 @@
+// FILE: code_explanation.txt
+
+Line 1:   [Variable] Creates a reference to the HTML <canvas> element where the game is drawn.
+Line 2:   [Variable] Creates the 'ctx' object, which provides the tools needed to draw 2D shapes on the canvas.
+Line 3-5: [Variables] Reference HTML elements used to display text messages, current level, and player health.
+
+Line 8-14: [Variable] Creates a constant object called GameState to hold label names for different game screens (TITLE, PLAYING, etc.).
+
+Line 17:   [Variable] An empty object 'keys' that will store which keyboard keys are currently pressed.
+Line 18:   [Event Listener] Listens for 'keydown' (pressing a key).
+Line 19:   [Logic] Sets the key's state to 'true' in the keys object.
+Line 20:   [Conditional] If the key is Space, prevent the browser window from scrolling down.
+Line 22:   [Event Listener] Listens for 'keyup' (releasing a key).
+Line 23:   [Logic] Sets the key's state to 'false' in the keys object.
+
+Line 27:   [Function/Class Define] Starts the NinjaGame class, the "brain" of the game.
+Line 28:   [Function] The constructor runs once when a new game instance is created.
+Line 29-36: [Variables] Sets initial game values: state to title, level 1, creates a Player, and initializes empty arrays for platforms/enemies.
+
+Line 39:   [Function] Defines loadLevel, which resets the stage data based on a level number.
+Line 40-48: [Logic] Resets player health, position, and clears previous platforms/enemies/spikes.
+Line 51-125: [Variable/Object] levelLayouts contains the "map" data (coordinates for objects) for all 5 levels.
+Line 127:   [Variable] Picks the layout data for the current level number.
+Line 130-149: [Logic] Looping through layout data to create new instances of Platform, Enemy, and Spike classes.
+
+Line 154:  [Function] The update function handles the movement and rules logic.
+Line 155:  [Conditional] Stops logic from running if the game isn't in the 'PLAYING' state.
+Line 157:  [Logic] Updates player movement physics.
+Line 160:  [Logic/Loop] Iterates through every enemy to update their position.
+Line 162:  [Conditional] Checks if the player is touching an enemy using collision detection.
+Line 163-167: [Conditional] Deducts player health; if health is 0, triggers Game Over state and shows message.
+Line 172-178: [Logic/Conditional] Similar to enemies, checks if the player is touching spikes.
+Line 181:  [Conditional] Checks if the player reaches the goal coordinate.
+Line 182-183: [Logic] Changes state to 'LEVEL_COMPLETE' and shows instructions to proceed.
+Line 187:  [Conditional] Checks if player fell below the bottom edge of the canvas.
+Line 188-195: [Logic/Conditional] Deducts health for falling; if dead, Game Over; else, reset player position.
+
+Line 199:  [Function] checkCollision takes two objects and calculates if their rectangular boundaries overlap.
+Line 200-203: [Logic] Mathematical formula for AABB (Axis-Aligned Bounding Box) collision detection.
+
+Line 206:  [Function] The draw function clears the screen and paints the graphics.
+Line 208-209: [Logic] Fills the entire background with a dark blue color.
+Line 211:  [Conditional] If the game is on the Title Screen, draw the game title and instructions text.
+Line 213-228: [Logic] Commands to draw specific text strings at specific canvas coordinates.
+Line 234-237: [Logic/Loop] Calls the .draw() method on every platform, enemy, spike, and the player.
+Line 240-244: [Logic] Draws a gold star '★' symbol at the goal location.
+Line 247-248: [Logic] Updates the text in the HTML level and health elements.
+
+Line 252-255: [Function] showMessage displays the overlay text message.
+Line 257-259: [Function] hideMessage hides the overlay text message.
+
+Line 261:  [Function] handleInput checks for specific button presses that control game states (not movement).
+Line 262:  [Conditional] If on title screen and Enter/Space is pressed, start the game.
+Line 271:  [Conditional] If 'R' is pressed on Game Over or Level Complete, restart level or load next level.
+Line 285:  [Conditional] If Escape is pressed, pause the game.
+
+Line 293:  [Function/Class Define] The Player class handles character-specific logic and graphics.
+Line 294-307: [Variables] Player properties: position (x, y), size (w, h), velocity (speed), jumping state, health.
+
+Line 310:  [Function] update handles player physics, gravity, and platform collisions.
+Line 311-318: [Variables] Gravity and friction constants; resets ground/climb sensors to false.
+Line 320:  [Logic/Loop] Checks collisions against all platforms.
+Line 322-330: [Conditional] Collision detection for landing on top of a platform.
+Line 333-339: [Conditional] Collision detection for hitting the underside of a platform.
+Line 342-349: [Conditional] Checks if player is touching a 'climbable' wall while holding 'W'.
+Line 353-360: [Logic/Conditional] Resets horizontal velocity and updates it if Arrow keys or WASD are pressed.
+Line 363-367: [Conditional] If jumping/climbing and jumping keys are pressed, apply upward velocity.
+Line 370-374: [Logic/Conditional] Allows moving up or down while in the 'isClimbing' state.
+Line 377-380: [Conditional] If not climbing, apply gravity force to pull player down.
+Line 383-384: [Logic] Move the player's coordinate based on horizontal and vertical speeds.
+Line 387-388: [Conditional] Prevent the player from walking outside the left or right screen edges.
+Line 391-393: [Conditional] Countdown for the "mercy period" after taking damage.
+
+Line 396:  [Function] takeDamage handles reducing health.
+Line 397:  [Conditional] If not currently invulnerable, lose health and set 2-second invulnerability timer.
+
+Line 403:  [Function] Renders the player sprite.
+Line 405-407: [Conditional] Makes the player semi-transparent if they are currently invulnerable.
+Line 410-411: [Logic] Draws the black ninja body.
+Line 414-416: [Logic] Draws red eyes.
+Line 419-424: [Conditional] Draws a green arrow above the ninja if they are climbing.
+
+Line 432:  [Function/Class Define] Platform class for floors and walls.
+Line 433-439: [Variables] Stores platform position, size, and if it can be climbed.
+Line 442:  [Function] Renders the platform.
+Line 443-451: [Conditional] Changes color to Pink if climbable, or Blue if it is a standard floor.
+
+Line 458:  [Function/Class Define] Enemy class for moving hazards.
+Line 459-467: [Variables] Stores position, movement speed, and the left/right patrol limits.
+Line 470:  [Function] Updates enemy position.
+Line 471-473: [Conditional] If enemy hits a boundary (minX or maxX), reverse its direction.
+Line 477-488: [Function] Renders the red enemy block and shifts its eyes based on direction.
+
+Line 493:  [Function/Class Define] Spike class for stationary hazards.
+Line 501:  [Function] Renders the spike as a magenta triangle using drawing paths.
+
+Line 519:  [Variable] Creates the actual 'game' object instance using the NinjaGame class blueprint.
+Line 521:  [Function] The gameLoop is the engine that runs every single frame.
+Line 522-524: [Logic] Calls the input, physics, and drawing functions in order.
+Line 525:  [Logic] Schedules the next frame to keep the game running at 60 frames per second.
+Line 528:  [Logic] Starts the loop for the first time.
